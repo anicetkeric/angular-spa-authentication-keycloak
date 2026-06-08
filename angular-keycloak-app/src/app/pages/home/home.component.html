@@ -1,0 +1,20 @@
+<main class="page-home">
+  <h1>Angular + Keycloak Demo</h1>
+  <p>
+    OAuth 2.0 Authorization Code Flow with PKCE —<br />
+    authentication without a backend.
+  </p>
+
+  @if (!auth.isAuthenticated()) {
+    <div class="auth-actions">
+      <button class="btn-primary" (click)="auth.login('/dashboard')">
+        Sign In with Keycloak
+      </button>
+    </div>
+  } @else {
+    <p>
+      You are signed in.
+      <a routerLink="/dashboard">Go to Dashboard →</a>
+    </p>
+  }
+</main>

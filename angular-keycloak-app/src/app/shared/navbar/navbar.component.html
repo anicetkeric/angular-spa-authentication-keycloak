@@ -1,0 +1,25 @@
+<nav class="navbar">
+  <div class="nav-brand">
+    <a routerLink="/">Angular + Keycloak</a>
+  </div>
+
+  <div class="nav-links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Home
+    </a>
+    @if (auth.isAuthenticated()) {
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      @if (auth.hasRole('admin')) {
+        <a routerLink="/admin" routerLinkActive="active">Admin</a>
+      }
+    }
+  </div>
+
+  <div class="nav-auth">
+    @if (auth.isAuthenticated()) {
+      <button class="btn-logout" (click)="auth.logout()">Logout</button>
+    } @else {
+      <button class="btn-login" (click)="auth.login()">Login</button>
+    }
+  </div>
+</nav>

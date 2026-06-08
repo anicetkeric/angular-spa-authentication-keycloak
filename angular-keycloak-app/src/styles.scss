@@ -1,0 +1,228 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f4f6f9;
+  color: #2c3e50;
+  line-height: 1.6;
+}
+
+// ── Navbar ──────────────────────────────────────────────────────────────────
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1e3a5f;
+  color: #fff;
+  padding: 0.875rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+  .nav-brand a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+
+    a {
+      color: rgba(255, 255, 255, 0.75);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.15s;
+
+      &:hover,
+      &.active {
+        color: #fff;
+      }
+    }
+  }
+
+  .nav-auth {
+    button {
+      padding: 0.45rem 1.1rem;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background 0.15s;
+    }
+
+    .btn-login {
+      background: #4a90d9;
+      color: #fff;
+
+      &:hover {
+        background: #357abd;
+      }
+    }
+
+    .btn-logout {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.22);
+      }
+    }
+  }
+}
+
+// ── Page shell ───────────────────────────────────────────────────────────────
+
+main {
+  max-width: 860px;
+  margin: 2.5rem auto;
+  padding: 0 1.25rem;
+
+  h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: #1e3a5f;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    margin-bottom: 0.75rem;
+    color: #4a5568;
+  }
+
+  a {
+    color: #4a90d9;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// ── Home page ─────────────────────────────────────────────────────────────────
+
+.page-home {
+  text-align: center;
+  padding: 5rem 1rem;
+
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  .auth-actions {
+    margin-top: 2rem;
+  }
+}
+
+// ── Profile card ─────────────────────────────────────────────────────────────
+
+.profile-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  margin-top: 1.25rem;
+
+  p {
+    margin-bottom: 0.5rem;
+  }
+
+  .roles {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .role-badge {
+    background: #e8f4fb;
+    color: #1e3a5f;
+    padding: 0.2rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+}
+
+// ── Admin page ────────────────────────────────────────────────────────────────
+
+.page-admin {
+  background: #fff;
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  margin-top: 1.25rem;
+
+  code {
+    background: #f0f4f8;
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+    font-size: 0.9em;
+  }
+}
+
+// ── Unauthorized page ──────────────────────────────────────────────────────────
+
+.page-unauthorized {
+  text-align: center;
+  padding: 4rem 1rem;
+
+  h1 {
+    color: #c0392b;
+  }
+
+  a {
+    display: inline-block;
+    margin-top: 1.5rem;
+  }
+}
+
+// ── Shared buttons ────────────────────────────────────────────────────────────
+
+.btn-primary {
+  display: inline-block;
+  background: #1e3a5f;
+  color: #fff;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover {
+    background: #2a5080;
+  }
+}
+
+// ── Error state ───────────────────────────────────────────────────────────────
+
+.error {
+  color: #c0392b;
+  background: #fdecea;
+  padding: 0.75rem 1rem;
+  border-radius: 5px;
+  border-left: 4px solid #c0392b;
+  font-size: 0.9rem;
+}

@@ -1,0 +1,21 @@
+<main class="page-dashboard">
+  <h1>Dashboard</h1>
+
+  @if (loading()) {
+    <p>Loading profile...</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else if (profile(); as user) {
+    <section class="profile-card">
+      <h2>Welcome, {{ user.firstName }} {{ user.lastName }}</h2>
+      <p><strong>Username:</strong> {{ user.username }}</p>
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      <div class="roles">
+        <strong>Roles:</strong>
+        @for (role of user.roles; track role) {
+          <span class="role-badge">{{ role }}</span>
+        }
+      </div>
+    </section>
+  }
+</main>
